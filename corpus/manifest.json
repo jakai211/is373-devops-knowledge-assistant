@@ -1,0 +1,55 @@
+[
+  {
+    "id": "D1-background",
+    "title": "Running containers",
+    "section": "Foreground and background",
+    "url": "https://docs.docker.com/engine/containers/run/#foreground-and-background",
+    "file": "D1-background.md",
+    "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+    "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+    "license": "Apache-2.0",
+    "author": "Docker, Inc. and contributors",
+    "retrieved": "2026-11-24",
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+  },
+  {
+    "id": "D1-exit",
+    "title": "Running containers",
+    "section": "Exit status",
+    "url": "https://docs.docker.com/engine/containers/run/#exit-status",
+    "file": "D1-exit.md",
+    "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+    "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+    "license": "Apache-2.0",
+    "author": "Docker, Inc. and contributors",
+    "retrieved": "2026-11-24",
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+  },
+  {
+    "id": "D2-ports",
+    "title": "Port publishing and mapping",
+    "section": "Publishing ports",
+    "url": "https://docs.docker.com/engine/network/port-publishing/#publishing-ports",
+    "file": "D2-ports.md",
+    "upstreamBlob": "c51d7d2b3ac2360985fccaf685872e9ca279d90a",
+    "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/content/manuals/engine/network/port-publishing.md",
+    "license": "Apache-2.0",
+    "author": "Docker, Inc. and contributors",
+    "retrieved": "2026-11-24",
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+  },
+  {
+    "id": "L1-cgroup",
+    "title": "Control Group v2",
+    "section": "What is cgroup?",
+    "url": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html#what-is-cgroup",
+    "file": "L1-cgroup.md",
+    "upstreamBlob": "9e3c67b02ae2e16a377568436f09395c15e60e23",
+    "upstreamUrl": "https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/cgroup-v2.rst",
+    "license": "GPL-2.0-only",
+    "author": "Tejun Heo; Linux kernel contributors",
+    "retrieved": "2026-11-24",
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+  }
+]
+
