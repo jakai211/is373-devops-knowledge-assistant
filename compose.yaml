@@ -1,0 +1,35 @@
+services:
+  rag:
+    image: ${RAG_IMAGE:-is373-rag:review2}
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 192m
+    cpus: 0.50
+    environment:
+      GENERATION_PROVIDER: ${GENERATION_PROVIDER:-none}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN to your unused HTTPS hostname}
+    volumes:
+      - rag-index:/app/data
+    tmpfs:
+      - /tmp:size=16m
+    networks:
+      edge:
+        aliases: [is373-rag]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  edge:
+    external: true
+    name: ${PROXY_NETWORK:?Set PROXY_NETWORK to the existing proxy network}
+volumes:
+  rag-index:

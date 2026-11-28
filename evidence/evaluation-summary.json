@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-11-28T16:32:26.864Z",
+  "node": "v25.9.0",
+  "platform": "win32",
+  "embedding": "tfidf-word-v1",
+  "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+  "sourceCount": 4,
+  "chunkCount": 9,
+  "dimensions": 290,
+  "indexBytes": 38048,
+  "importMs": 19.829,
+  "rssBytes": 46452736,
+  "scope": "Actual local retrieval and excerpt responses. No live model inference or deployment. E7 is a harder paraphrase diagnostic, not a promised pass.",
+  "traces": [
+    {
+      "id": "E1",
+      "expectedSourceInTop4": true,
+      "abstained": false,
+      "keywordBaselineHit": true
+    },
+    {
+      "id": "E2",
+      "expectedSourceInTop4": true,
+      "abstained": false,
+      "keywordBaselineHit": true
+    },
+    {
+      "id": "E3",
+      "expectedSourceInTop4": true,
+      "abstained": false,
+      "keywordBaselineHit": true
+    },
+    {
+      "id": "E4",
+      "expectedSourceInTop4": true,
+      "abstained": false,
+      "keywordBaselineHit": true
+    },
+    {
+      "id": "E5",
+      "expectedSourceInTop4": null,
+      "abstained": true,
+      "keywordBaselineHit": null
+    },
+    {
+      "id": "E6",
+      "expectedSourceInTop4": null,
+      "abstained": true,
+      "keywordBaselineHit": null
+    },
+    {
+      "id": "E7",
+      "expectedSourceInTop4": true,
+      "abstained": false,
+      "keywordBaselineHit": true
+    }
+  ]
+}

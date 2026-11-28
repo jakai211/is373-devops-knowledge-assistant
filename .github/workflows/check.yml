@@ -1,0 +1,36 @@
+name: Check RAG foundation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Tests and actual retrieval evaluation
+        run: |
+          node --version
+          node --test
+          node scripts/import.mjs
+          node scripts/evaluate.mjs
+      - name: Validate Compose
+        run: PUBLIC_ORIGIN=https://rag.example.invalid PROXY_NETWORK=hosting-web docker compose config --quiet
+      - name: Build and test actual container
+        run: |
+          docker build -t is373-rag:test .
+          docker network create is373-rag-ci
+          export PUBLIC_ORIGIN=https://rag.example.invalid PROXY_NETWORK=is373-rag-ci RAG_IMAGE=is373-rag:test
+          docker compose up -d --no-build
+          docker compose exec -T rag node scripts/smoke.mjs
+          docker compose restart rag
+          docker compose exec -T rag node scripts/smoke.mjs
+      - name: Logs and cleanup
+        if: always()
+        run: |
+          export PUBLIC_ORIGIN=https://rag.example.invalid PROXY_NETWORK=is373-rag-ci RAG_IMAGE=is373-rag:test
+          docker compose logs || true
+          docker compose down -v || true
+          docker network rm is373-rag-ci || true

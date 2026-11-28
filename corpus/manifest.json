@@ -10,7 +10,8 @@
     "license": "Apache-2.0",
     "author": "Docker, Inc. and contributors",
     "retrieved": "2026-11-24",
-    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation.",
+    "sha256": "98f3a6084421e3d43fe5f546ca53d6bf6450399752520cf2fb9131636068aee5"
   },
   {
     "id": "D1-exit",
@@ -23,7 +24,8 @@
     "license": "Apache-2.0",
     "author": "Docker, Inc. and contributors",
     "retrieved": "2026-11-24",
-    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation.",
+    "sha256": "9ea5464d933e03794cd5683b241f3ba0b063f793c4b98318e6a4b0e61dc863d2"
   },
   {
     "id": "D2-ports",
@@ -36,7 +38,8 @@
     "license": "Apache-2.0",
     "author": "Docker, Inc. and contributors",
     "retrieved": "2026-11-24",
-    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation.",
+    "sha256": "dfbedadd51941735cd1d0873284118772b704cb72f6a5b212e90ed690d7a7a3a"
   },
   {
     "id": "L1-cgroup",
@@ -45,11 +48,11 @@
     "url": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html#what-is-cgroup",
     "file": "L1-cgroup.md",
     "upstreamBlob": "9e3c67b02ae2e16a377568436f09395c15e60e23",
-    "upstreamUrl": "https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/cgroup-v2.rst",
+    "upstreamUrl": "https://github.com/torvalds/linux/blob/2152c755f76a9170218a098f79e2b081a08b1d6c/Documentation/admin-guide/cgroup-v2.rst",
     "license": "GPL-2.0-only",
     "author": "Tejun Heo; Linux kernel contributors",
     "retrieved": "2026-11-24",
-    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation."
+    "modifications": "Selected one section verbatim; omitted other sections. Chunking is an application transformation.",
+    "sha256": "571fe3719ce7d55f766a1ea833f4f4690cb781cbddaab0140cd3fc1005f8fa37"
   }
 ]
-

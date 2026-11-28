@@ -1,0 +1,16 @@
+# Merge ONLY these uniquely named entries into the existing file-provider routes.
+# Replace hostname and confirm entrypoint/resolver names on the running proxy.
+# Do not replace its existing routers/services. Do not install another proxy.
+http:
+  routers:
+    is373-rag:
+      rule: "Host(`rag.example.invalid`)"
+      entryPoints: [websecure]
+      service: is373-rag
+      tls:
+        certResolver: letsencrypt
+  services:
+    is373-rag:
+      loadBalancer:
+        servers:
+          - url: http://is373-rag:8080

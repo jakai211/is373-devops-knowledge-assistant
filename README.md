@@ -1,23 +1,36 @@
 # IS373 DevOps Knowledge Assistant
 
-**Checkpoint, November 24, 2026: research and corpus preparation only. Application implementation and tests are not yet complete. Not deployed.**
+**Review 2 build, November 28, 2026. Implemented and locally checked; not deployed.**
 
-This separate IS373 Review 2 application will import a small permitted technical corpus, chunk and embed it, retrieve passages, and show a chat interface with citations. Until a generation provider is configured, results must be explicitly labeled retrieval-only excerpts, not generated answers.
+A small source-backed chat app for Docker and Linux questions. It imports four permitted documentation excerpts, checks their hashes, chunks them, builds actual normalized TF-IDF vector embeddings, persists an index and retrieves by cosine similarity. These are lexical vectors, not neural semantic embeddings.
 
-## Prepared
+**Default: retrieval-only excerpts with citations. No model account or API key is needed.** The UI explicitly labels this limitation. Optional Groq generation requires your own account/key and model selection; no live inference has been verified. Citation-ID checks do not prove every generated statement is supported.
 
-Four source sections in `corpus/`: Docker foreground/background, exit status, port publishing (including the pre-28.0.0 localhost caveat), and Linux cgroup v2 introduction. `manifest.json` records source URLs, upstream blob identities, attribution, licenses and extraction notes. License texts are included. **These are source snapshots, not an executed import or retrieval index.**
+## Run locally
 
-## Class foundations
+Requires Node.js 22 or newer; no package installation or external service.
 
-- [Portfolio](https://github.com/jakai211/little-hours-demo): preserve design and deployment infrastructure.
-- [Studio 1 and combined individual record](https://github.com/jakai211/Studio-1-Calculator/blob/main/SPEC.md): extend the existing two sections; retain history.
-- [Login / Studio 2](https://github.com/jakai211/IS373-App-Studio-studio2): same class progression; relevant segments may be reused with attribution.
-- SteamTrophies belongs to another class and is portfolio evidence only, not work completed for IS373.
+```sh
+node scripts/import.mjs
+node --test
+node scripts/evaluate.mjs
+node src/server.mjs
+```
 
-## Remaining
+Open http://127.0.0.1:8080. Local binding defaults to loopback. The Docker image binds inside its container. Restart after reimporting source snapshots. `.env.example` documents optional settings; Node does not load `.env` automatically (use `node --env-file=.env src/server.mjs` when needed). Never commit keys.
 
-Implement import/chunking/embeddings/retrieval, chat and citations, tests and real query traces; Docker and integration instructions; technical comparisons and decisions; update the portfolio and existing record. Deployment, live HTTPS, real model generation and peer feedback remain pending.
+## Evidence and decisions
 
-Do not replace the current proxy or reuse the calculator hostname. The historical replacement host used network `hosting-web`, while the portfolio repository describes `portfolio-edge`; inspect the actual server later. No DigitalOcean access or credentials are needed for the next build steps.
+- [Actual checks and limitations](docs/CHECKS.md), [test output](evidence/test-output.txt), [seven actual query traces](evidence/query-traces.json).
+- [Technical research, alternatives and class foundations](docs/RESEARCH.md).
+- [Free model comparison and optional Groq setup](docs/FREE-MODELS.md).
+- [Existing-droplet Docker/Traefik deployment and rollback instructions](docs/DEPLOYMENT.md).
+- [Source manifest](corpus/manifest.json), [attribution and licenses](corpus/NOTICE.md).
 
+Import produces four sources, nine chunks and 290 vocabulary dimensions. The small evaluation found no advantage over the keyword baseline; this does not establish general retrieval quality. No arbitrary uploads, user documents, accounts or chat-history storage are implemented. The public demo has bounded inputs, a global request limit and one concurrent generation request; it is not a production abuse-control system.
+
+## IS373 progression
+
+[Portfolio](https://github.com/jakai211/little-hours-demo), [Studio 1 / existing combined record](https://github.com/jakai211/Studio-1-Calculator/blob/review2/build-evidence/SPEC.md), and [login / Studio 2](https://github.com/jakai211/IS373-App-Studio-studio2) are the same class progression. This is the separate RAG app repository. SteamTrophies is another class and portfolio evidence only.
+
+AI assisted with implementation, source research, checks and documentation. Automated and assistant browser checks are not learner explanations or peer feedback. Hosted HTTPS, actual provider inference, user review and peer feedback remain pending. Do not replace the existing proxy or reuse the calculator hostname.
