@@ -12,6 +12,10 @@ Actual local UI showed four sources/nine chunks and generation disabled. Submitt
 
 ## Container and hosting checks
 
-Local Docker daemon is unavailable. GitHub Actions is configured to build the actual image and run the supplied read-only, non-root Compose service on an isolated CI network, query it and restart/recheck it. **CI result pending at this checkpoint; see the pull request for the latest result.** CI cleanup removes only its temporary CI volume/network. Deployment instructions deliberately retain the production volume.
+Local Docker daemon is unavailable. GitHub Actions is configured to build the actual image and run the supplied read-only, non-root Compose service on an isolated CI network, query it and restart/recheck it. **[GitHub Actions run 46165936640](https://github.com/jakai211/is373-devops-knowledge-assistant/actions/runs/46165936640) passed on commit `f68261627c67536c20effb2c6ba73f28f56abd85`.** The Linux runner used Node v24.22.3 for tests/evaluation. Docker built Node 22 Alpine; the actual Compose service returned cited source-only evidence both before and after restart. All test, Compose-validation, image-build and service-check steps succeeded. This is CI-container evidence, not droplet/TLS evidence. CI cleanup removes only its temporary CI volume/network. Deployment instructions deliberately retain the production volume.
 
 No DigitalOcean changes, public DNS/TLS checks, server recovery drill, real provider request, quota/billing test, student interpretation or peer review occurred. Existing calculator runtime evidence remains historical and was not rerun.
+
+## GitHub review state
+
+The complete `review2/build` branch is pushed. Opening its PR was blocked by connector HTTP 403 (repository access) and a signed-out browser. No permissions were expanded. [Open the prepared comparison](https://github.com/jakai211/is373-devops-knowledge-assistant/compare/main...review2/build). The branch itself is saved and inspectable.
