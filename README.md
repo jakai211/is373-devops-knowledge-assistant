@@ -1,5 +1,7 @@
 # IS373 DevOps Knowledge Assistant
 
+**December 1: [hosted app](https://j5port.duckdns.org/rag/) with real Groq generation. [Current hosted checks](docs/CHECKS.md#december-1-hosted-build-checkpoint). Earlier dated checkpoints below are retained as history.**
+
 **Review 2 build, November 28, 2026. Implemented and locally checked; not deployed.**
 
 A small source-backed chat app for Docker and Linux questions. It imports four permitted documentation excerpts, checks their hashes, chunks them, builds actual normalized TF-IDF vector embeddings, persists an index and retrieves by cosine similarity. These are lexical vectors, not neural semantic embeddings.

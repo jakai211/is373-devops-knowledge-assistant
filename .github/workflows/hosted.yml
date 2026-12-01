@@ -1,0 +1,16 @@
+name: Verify public Review 2 site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/check-hosted.mjs
+      - .github/workflows/hosted.yml
+permissions:
+  contents: read
+jobs:
+  public-https:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: node scripts/check-hosted.mjs

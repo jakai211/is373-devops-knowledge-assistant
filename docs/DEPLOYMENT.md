@@ -54,3 +54,10 @@ Restart only this Compose service and verify the index and citations again. Reim
 If adding RAG breaks routing, restore the backed-up dynamic route configuration and verify the original sites; stop only `docker compose -p is373-rag stop`. For an app regression, restore the previous `RAG_IMAGE` and run `docker compose -p is373-rag up -d --no-build`. The previous image regenerates its matching bundled corpus. Do not remove the shared network, proxy, certificates, or other services. Never run a global prune or `down -v` as rollback.
 
 Generation can be enabled later using FREE-MODELS.md and private environment configuration. Do not enable a paid plan or publish private credentials. Add proxy-level abuse controls/authentication if this becomes more than a limited public class demo.
+
+
+## Actual December 1 deployment
+
+Preflight confirmed Docker-provider Traefik, network `hosting-web`, entrypoint `websecure` and resolver `letsencrypt`. No replacement proxy or new hostname was needed. The deployed app is in `/opt/is373-rag` using `docker compose -p is373-rag -f compose.yaml -f deploy/compose.shared-site.yaml`; include both files for subsequent operations. `PUBLIC_ORIGIN=https://j5port.duckdns.org` (origin only, no path). Canonical app URL includes trailing slash: https://j5port.duckdns.org/rag/ . Relative assets/API URLs and StripPrefix preserve the existing portfolio root route. No host port is published for RAG. The deployed 192 MB cap held a sampled 75.81 MiB runtime; this is not a load test.
+
+Portfolio HTML was atomically replaced in its existing read-only Apache mount after backup to `/root/review2-backups/portfolio-before-review2.html`. To roll back portfolio content, restore that backup as the mounted `index.html`; do not replace the hosting stack. To remove the new RAG route, stop only the RAG Compose service; Docker-provider discovery removes its router. The calculator remains at its existing QA hostname. Server restart was checked; rollback and full backup/restore were not executed.
