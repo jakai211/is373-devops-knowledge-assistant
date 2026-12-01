@@ -1,0 +1,15 @@
+# Overlay for the verified hosting-web Docker-provider Traefik installation.
+# Run with: docker compose -f compose.yaml -f deploy/compose.shared-site.yaml ...
+services:
+  rag:
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${PROXY_NETWORK:?Set the existing network}"
+      traefik.http.routers.is373-rag.rule: "Host(`j5port.duckdns.org`) && PathPrefix(`/rag/`)"
+      traefik.http.routers.is373-rag.entrypoints: websecure
+      traefik.http.routers.is373-rag.priority: "100"
+      traefik.http.routers.is373-rag.tls.certresolver: letsencrypt
+      traefik.http.routers.is373-rag.service: is373-rag
+      traefik.http.routers.is373-rag.middlewares: is373-rag-prefix
+      traefik.http.middlewares.is373-rag-prefix.stripprefix.prefixes: /rag
+      traefik.http.services.is373-rag.loadbalancer.server.port: "8080"
