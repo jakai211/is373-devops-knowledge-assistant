@@ -34,3 +34,7 @@ Import produces four sources, nine chunks and 290 vocabulary dimensions. The sma
 [Portfolio](https://github.com/jakai211/little-hours-demo), [Studio 1 / existing combined record](https://github.com/jakai211/Studio-1-Calculator/blob/review2/build-evidence/SPEC.md), and [login / Studio 2](https://github.com/jakai211/IS373-App-Studio-studio2) are the same class progression. This is the separate RAG app repository. SteamTrophies is another class and portfolio evidence only.
 
 AI assisted with implementation, source research, checks and documentation. Automated and assistant browser checks are not learner explanations or peer feedback. Hosted HTTPS, actual provider inference, user review and peer feedback remain pending. Do not replace the existing proxy or reuse the calculator hostname.
+
+## December 1 generation update
+
+Groq is privately configured locally. One actual HTTP app request generated a source-supported answer with a validated citation. See [check and limitations](docs/CHECKS.md#december-1--actual-groq-check) and [actual trace](evidence/groq-live-check.json). Public deployment and broader model evaluation are still pending. The November 28 no-live-inference statements above are historical.

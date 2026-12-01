@@ -19,3 +19,9 @@ No DigitalOcean changes, public DNS/TLS checks, server recovery drill, real prov
 ## GitHub review state
 
 The complete `review2/build` branch is pushed. Opening its PR was blocked by connector HTTP 403 (repository access) and a signed-out browser. No permissions were expanded. [Open the prepared comparison](https://github.com/jakai211/is373-devops-knowledge-assistant/compare/main...review2/build). The branch itself is saved and inspectable.
+
+## December 1 — actual Groq check
+
+The user privately configured Groq. A real local HTTP POST to `/api/chat` asked “What does Docker exit status 127 mean?”; the app retrieved D1-exit, Groq `openai/gpt-oss-20b` returned HTTP 200, and the app returned `mode: generated` with citation S1. [Saved actual response and retrieved passage](../evidence/groq-live-check.json). The answer's command-not-found explanation agrees with the source. This is one successful question, not broad accuracy or hosted HTTPS validation.
+
+Initial restricted-network execution failed (EACCES). A permitted request exposed the model's typographic citation `【S1】`; the adapter now normalizes that form to `[S1]` before validating IDs. Regression checks accept the known ID and still reject invented IDs; all 11 tests passed. One later app attempt also fell back without a captured provider diagnostic; a subsequent instrumented full HTTP request succeeded. No claim of uniformly successful generation is made. Keys remain in ignored local configuration, never in this record. Earlier November 28 no-generation statements describe that earlier checkpoint.

@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-01T18:24:55.764Z",
+  "scope": "Actual local HTTP app request, retrieval and live Groq generation; not publicly hosted",
+  "question": "What does Docker exit status 127 mean?",
+  "httpStatus": 200,
+  "provider": {
+    "httpStatus": 200,
+    "finishReason": "stop"
+  },
+  "elapsedMs": 365,
+  "mode": "generated",
+  "answer": "Docker exit status **127** means that the command you asked the container to run cannot be found. In other words, the container tried to execute a program that does not exist in the image, resulting in a “command not found” error. This is described in the Docker documentation under the “Exit status” section for exit code 127[S1].",
+  "generationStatus": "completed",
+  "model": "openai/gpt-oss-20b",
+  "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+  "sources": [
+    {
+      "citation": "S1",
+      "id": "D1-exit",
+      "title": "Running containers",
+      "section": "Exit status",
+      "url": "https://docs.docker.com/engine/containers/run/#exit-status",
+      "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+      "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+      "sha256": "9ea5464d933e03794cd5683b241f3ba0b063f793c4b98318e6a4b0e61dc863d2",
+      "license": "Apache-2.0",
+      "text": "## Exit status\n\nThe exit code from `docker run` gives information about why the container\nfailed to run or why it exited. The following sections describe the meanings of\ndifferent container exit codes values.\n\n### 125\n\nExit code `125` indicates that the error is with Docker daemon itself.\n\n```console\n$ docker run --foo busybox; echo $?\n\nflag provided but not defined: --foo\nSee 'docker run --help'.\n125\n```\n\n### 126\n\nExit code `126` indicates that the specified contained command can't be invoked.\nThe container command in the following example is: `/etc`.\n\n```console\n$ docker run busybox /etc; echo $?\n\ndocker: Error response from daemon: Container command '/etc' could not be invoked.\n126\n```\n\n### 127\n\nExit code `127` indicates that the contained command can't be found.\n\n```console\n$ docker run busybox foo; echo $?\n\ndocker: Error response from daemon: Container command 'foo' not found or does not exist.\n127\n```\n\n### Other exit codes\n\nAny exit code other than `125`, `126`, and `127` represent the exit code of the\nprovided container command.\n\n```console\n$ docker run busybox /bin/sh -c 'exit 3'\n$ echo $?\n3\n```\n\n"
+    }
+  ],
+  "trace": {
+    "embedding": "tfidf-word-v1",
+    "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+    "hits": [
+      {
+        "id": "D1-exit-1-1ed75ad4be",
+        "sourceId": "D1-exit",
+        "score": 0.335202,
+        "start": 0,
+        "end": 1051
+      },
+      {
+        "id": "D1-exit-2-677a39e61a",
+        "sourceId": "D1-exit",
+        "score": 0.195233,
+        "start": 1053,
+        "end": 1120
+      }
+    ]
+  }
+}

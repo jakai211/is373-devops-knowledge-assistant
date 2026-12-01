@@ -31,7 +31,9 @@ test('provider adapter handles valid citations, invented IDs, quota and transpor
   let sent;
   const good=await generate('background?',sources,config,async(url,options)=>{sent=JSON.parse(options.body);assert.equal(url,'https://api.groq.com/openai/v1/chat/completions');return {ok:true,json:async()=>({choices:[{message:{content:'Use -d [S1].'}}]})};});
   assert.equal(good.mode,'generated');assert.equal(sent.max_tokens,512);
-  for(const answer of ['Use -d [S99].','Use -d.']){const r=await generate('question',sources,config,async()=>({ok:true,json:async()=>({choices:[{message:{content:answer}}]})}));assert.equal(r.mode,'retrieval-only');assert.equal(r.generationStatus,'failed');}
+  const typographic=await generate('question',sources,config,async()=>({ok:true,json:async()=>({choices:[{message:{content:'Use -d 【S1】.'}}]})}));
+  assert.equal(typographic.mode,'generated');assert.equal(typographic.answer,'Use -d [S1].');
+  for(const answer of ['Use -d [S99].','Use -d 【S99】.','Use -d.']){const r=await generate('question',sources,config,async()=>({ok:true,json:async()=>({choices:[{message:{content:answer}}]})}));assert.equal(r.mode,'retrieval-only');assert.equal(r.generationStatus,'failed');}
   const quota=await generate('question',sources,config,async()=>({ok:false,status:429}));assert.equal(quota.generationStatus,'rate-limited');
   const fail=await generate('question',sources,config,async()=>{throw Error('private provider details');});assert.equal(fail.generationStatus,'failed');assert.ok(!JSON.stringify(fail).includes('private provider'));
 });
