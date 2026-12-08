@@ -1,0 +1,21 @@
+✔ HTTP journey serves UI, status, retrieved citations and explicit generation limitation (72.0128ms)
+✔ invalid JSON, short/large inputs, foreign origin and arbitrary file routes are rejected (34.5544ms)
+✔ global demo limiter returns 429 (13.2324ms)
+✔ no key means no external generation request (0.5145ms)
+✔ provider adapter handles valid citations, invented IDs, quota and transport errors (MOCKED provider) (1.8851ms)
+✔ source permissions reject unapproved license and nonallowlisted citation host (39.936ms)
+✔ persisted import can be queried in a separate process without reimport (121.3688ms)
+✔ imports real snapshots, embeds unit vectors and preserves exact passage offsets (2.3457ms)
+✔ chunk windows cover a long paragraph without dropping tail words (13.9007ms)
+✔ repeated import is deterministic and persisted index survives reload (35.1772ms)
+✔ rejects changed sources and traversal paths before publishing an index (36.0233ms)
+✔ localhost retrieval returns the actual port passage AND old-version caveat (1.9009ms)
+✔ unsupported secret request and unrelated topic abstain (0.4714ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.3078
