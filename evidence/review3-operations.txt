@@ -1,0 +1,29 @@
+December 8, 2026 Eastern (console timestamps December 9 UTC).
+Assistant observation from the authenticated DigitalOcean web console.
+
+Existing application container: is373-rag-rag-1; image is373-rag:0d2531c.
+Existing named volume is373-rag_rag-index mounted at /app/data.
+
+Restart check:
+Saved public /rag/api/status before restart. Ran docker restart is373-rag-rag-1.
+Retried public status during startup: temporary 502/404 responses, then HTTP 200.
+cmp of before/after status succeeded. Both report four sources, nine chunks,
+tfidf-word-v1, and corpus hash:
+72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72
+
+Repeat import:
+Backed up index.json inside the non-public data volume.
+Ran node scripts/import.mjs twice in the existing container.
+Both reported four sources, nine chunks, 290 dimensions, 38048 bytes and the same corpus hash.
+Before/after index.json SHA-256:
+1e55d785fb582df7e84345084361901e617facc6f04264a25580bd64af206036
+cmp succeeded: identical bytes, no duplicate chunks.
+File permission observation: 644, owner node, /app/data/index.json.
+Public /rag/data/index.json and /rag/.env each returned 404.
+The index holds approved public documentation, not credentials. Import requires server execution access;
+the public application exposes no import endpoint. Source license/host rejection tests are separate local/CI evidence.
+
+No new model/application code was deployed. Existing generation fallback remains a limitation.
+Fresh supported exit-127 answer generated with source D1-exit; its command-not-found claim matches the passage.
+Private-password question abstained with no sources. Full responses are in review3-final-hosted.json.
+Earlier background-process retest still returned retrieval-only/failed; do not claim all supported questions generate.

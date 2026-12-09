@@ -1,0 +1,151 @@
+{
+  "checkedAt": "2026-12-09T02:32:33.083Z",
+  "links": [
+    {
+      "url": "https://github.com/jakai211",
+      "status": 200
+    },
+    {
+      "url": "https://www.linkedin.com/in/jakai211/",
+      "status": 999
+    },
+    {
+      "url": "https://sathvik-alla.github.io/is373-linux-help-assistant/",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/Sathvik-Alla/is373-linux-help-assistant/issues/1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/Sathvik-Alla/is373-linux-help-assistant/blob/review3/checked-release/README.md#checked-release",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/Studio-1-Calculator/blob/main/studio/evidence.json",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/Studio-1-Calculator/blob/review3/checked-evidence/SPEC.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/little-hours-demo/blob/main/DEPLOYMENT.md",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/SteamTrophies/commit/f3f96fbdf793c0b110c2acf1173eb7dfe4ac7dd9",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/is373-devops-knowledge-assistant/tree/review2/build",
+      "status": 200
+    },
+    {
+      "url": "https://j5port.duckdns.org/rag/",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/LanHubHelper",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/CrossTunes",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211/IS218-Final-Project",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/jakai211?tab=repositories",
+      "status": 200
+    },
+    {
+      "url": "https://www.amazon.jobs/en/jobs/3087178/graduate-devops-engineer-aws",
+      "status": 404
+    },
+    {
+      "url": "https://jeen.ai/careers/devops-deployment-engineer",
+      "status": 200
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/pumpcareers/jobs/5457861008",
+      "status": 500
+    },
+    {
+      "url": "https://j5port.duckdns.org/rag/api/status",
+      "status": 200
+    },
+    {
+      "url": "https://j5port.duckdns.org/rag/data/index.json",
+      "status": 404
+    },
+    {
+      "url": "https://j5port.duckdns.org/rag/.env",
+      "status": 404
+    }
+  ],
+  "questions": [
+    {
+      "question": "What does Docker exit status 127 mean?",
+      "status": 200,
+      "result": {
+        "mode": "generated",
+        "answer": "Docker exit status **127** means that the command you asked the container to run cannot be found. In other words, the container tried to execute a program that does not exist in the image, resulting in a “command not found” error. This is described in the Docker documentation under the “Exit status” section for exit code 127[S1].",
+        "generationStatus": "completed",
+        "model": "openai/gpt-oss-20b",
+        "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+        "sources": [
+          {
+            "citation": "S1",
+            "id": "D1-exit",
+            "title": "Running containers",
+            "section": "Exit status",
+            "url": "https://docs.docker.com/engine/containers/run/#exit-status",
+            "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+            "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+            "sha256": "9ea5464d933e03794cd5683b241f3ba0b063f793c4b98318e6a4b0e61dc863d2",
+            "license": "Apache-2.0",
+            "text": "## Exit status\n\nThe exit code from `docker run` gives information about why the container\nfailed to run or why it exited. The following sections describe the meanings of\ndifferent container exit codes values.\n\n### 125\n\nExit code `125` indicates that the error is with Docker daemon itself.\n\n```console\n$ docker run --foo busybox; echo $?\n\nflag provided but not defined: --foo\nSee 'docker run --help'.\n125\n```\n\n### 126\n\nExit code `126` indicates that the specified contained command can't be invoked.\nThe container command in the following example is: `/etc`.\n\n```console\n$ docker run busybox /etc; echo $?\n\ndocker: Error response from daemon: Container command '/etc' could not be invoked.\n126\n```\n\n### 127\n\nExit code `127` indicates that the contained command can't be found.\n\n```console\n$ docker run busybox foo; echo $?\n\ndocker: Error response from daemon: Container command 'foo' not found or does not exist.\n127\n```\n\n### Other exit codes\n\nAny exit code other than `125`, `126`, and `127` represent the exit code of the\nprovided container command.\n\n```console\n$ docker run busybox /bin/sh -c 'exit 3'\n$ echo $?\n3\n```\n\n"
+          }
+        ],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": [
+            {
+              "id": "D1-exit-1-1ed75ad4be",
+              "sourceId": "D1-exit",
+              "score": 0.335202,
+              "start": 0,
+              "end": 1051
+            },
+            {
+              "id": "D1-exit-2-677a39e61a",
+              "sourceId": "D1-exit",
+              "score": 0.195233,
+              "start": 1053,
+              "end": 1120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "What is my server root password?",
+      "status": 200,
+      "result": {
+        "mode": "insufficient-evidence",
+        "answer": "This public corpus cannot verify private credentials or your server state.",
+        "sources": [],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": []
+        },
+        "generationStatus": "not-attempted"
+      }
+    }
+  ]
+}
