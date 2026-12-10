@@ -17,3 +17,5 @@ Browser observed exit-127 generation, matching expanded source, keyboard submiss
 Fresh local separate-process persistence and repeat imports passed. No production restart/reimport/restore drill performed. Reuse December 1 [hosted check](../evidence/hosted-check.json), [after restart](../evidence/hosted-check-after-restart.json), [external CI](https://github.com/jakai211/is373-devops-knowledge-assistant/actions/runs/46727209181), and [container CI](https://github.com/jakai211/is373-devops-knowledge-assistant/actions/runs/46727208416) as dated evidence, not fresh operations.
 
 Remaining: check new CI; investigate provider fallback and claim-level support; detailed learner explanation and actual peer feedback remain unprovided. No production recovery exercise was invented.
+
+[Review 4 peer feedback and change](REVIEW4.md).

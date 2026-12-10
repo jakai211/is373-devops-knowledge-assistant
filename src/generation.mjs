@@ -16,7 +16,7 @@ export async function generate(question,sources,config,fetcher=fetch) {
     if(!response.ok) throw new Error(response.status===429?'quota':'provider');
     const data=await response.json(),content=data.choices?.[0]?.message?.content;
     // Models may render citation brackets typographically; retain the same ID checks.
-    const answer=typeof content==='string'?content.replace(/【(S\d+)】/g,'[$1]'):content;
+    const answer=typeof content==='string'?content.replace(/【\s*(S\d+)\s*】/g,'[$1]').replace(/\[\s*(S\d+)\s*\]/g,'[$1]'):content;
     const ids=typeof answer==='string'?[...answer.matchAll(/\[(S\d+)\]/g)].map(m=>m[1]):[];
     const allowed=new Set(sources.map(s=>s.citation));
     if(!answer||answer.length>12000||!ids.length||ids.some(id=>!allowed.has(id))) throw new Error('citations');
