@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-10T16:45:35.828217+00:00",
+  "observer": "Codex automated HTTPS check from deployed server; not peer retry",
+  "fixCommit": "575e8b9",
+  "checks": [
+    {
+      "question": "How do I start a Docker container so it keeps running in the background?",
+      "response": {
+        "mode": "generated",
+        "answer": "To start a Docker container and keep it running in the background, use the `--detach` (or `-d`) flag with `docker run`. This runs the container without tying up your terminal window.\n\n```bash\ndocker run -d <IMAGE>\n```\n\nFor example, to run an Nginx container in the background:\n\n```bash\ndocker run -d nginx\n```\n\nAfter starting it, you can list running containers with `docker ps`, view logs with `docker logs`, or re\u2011attach to the container with `docker attach` if needed.  \n[S1]",
+        "generationStatus": "completed",
+        "model": "openai/gpt-oss-20b",
+        "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+        "sources": [
+          {
+            "citation": "S1",
+            "id": "D1-background",
+            "title": "Running containers",
+            "section": "Foreground and background",
+            "url": "https://docs.docker.com/engine/containers/run/#foreground-and-background",
+            "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+            "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+            "sha256": "98f3a6084421e3d43fe5f546ca53d6bf6450399752520cf2fb9131636068aee5",
+            "license": "Apache-2.0",
+            "text": "## Foreground and background\n\nWhen you start a container, the container runs in the foreground by default.\nIf you want to run the container in the background instead, you can use the\n`--detach` (or `-d`) flag. This starts the container without occupying your\nterminal window.\n\n```console\n$ docker run -d <IMAGE>\n```\n\nWhile the container runs in the background, you can interact with the container\nusing other CLI commands. For example, `docker logs` lets you view the logs for\nthe container, and `docker attach` brings it to the foreground.\n\n```console\n$ docker run -d nginx\n0246aa4d1448a401cabd2ce8f242192b6e7af721527e48a810463366c7ff54f1\n$ docker ps\nCONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS        PORTS     NAMES\n0246aa4d1448   nginx     \"/docker-entrypoint.\u2026\"   2 seconds ago   Up 1 second   80/tcp    pedantic_liskov\n$ docker logs -n 5 0246aa4d1448\n2023/11/06 15:58:23 [notice] 1#1: start worker process 33\n2023/11/06 15:58:23 [notice] 1#1: start worker process 34\n2023/11/06 15:58:23 [notice] 1#1: start worker process 35\n2023/11/06 15:58:23 [notice] 1#1: start worker process 36\n2023/11/06 15:58:23 [notice] 1#1: start worker process 37\n$ docker attach 0246aa4d1448\n^C\n2023/11/06 15:58:40 [notice] 1#1: signal 2 (SIGINT) received, exiting\n...\n```\n\nFor more information about `docker run` flags related to foreground and\nbackground modes, see:\n\n- [`docker run --detach`](https://docs.docker.com/reference/cli/docker/container/run/#detach): run container in background\n- [`docker run --attach`](https://docs.docker.com/reference/cli/docker/container/run/#attach): attach to `stdin`, `stdout`, and `stderr`\n- [`docker run --tty`](https://docs.docker.com/reference/cli/docker/container/run/#tty): allocate a pseudo-tty\n- [`docker run --interactive`](https://docs.docker.com/reference/cli/docker/container/run/#interactive): keep `stdin` open even if not attached\n\nFor more information about re-attaching to a background container, see\n[`docker attach`](https://docs.docker.com/reference/cli/docker/container/attach/).\n\n"
+          }
+        ],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": [
+            {
+              "id": "D1-background-1-833a82a04a",
+              "sourceId": "D1-background",
+              "score": 0.2978,
+              "start": 0,
+              "end": 1285
+            },
+            {
+              "id": "D1-background-2-edf293c4a3",
+              "sourceId": "D1-background",
+              "score": 0.243977,
+              "start": 1287,
+              "end": 2052
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "How do I start a Docker container so it keeps running in the background?",
+      "response": {
+        "mode": "generated",
+        "answer": "To start a Docker container and keep it running in the background, use the `--detach` (or `-d`) flag with `docker run`. This runs the container without tying up your terminal window.\n\n```bash\ndocker run -d <IMAGE>\n```\n\nFor example, to run an Nginx container in the background:\n\n```bash\ndocker run -d nginx\n```\n\nAfter starting it, you can list running containers with `docker ps`, view logs with `docker logs`, or re\u2011attach to the container\u2019s console with `docker attach` if needed.  \n[S1]",
+        "generationStatus": "completed",
+        "model": "openai/gpt-oss-20b",
+        "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+        "sources": [
+          {
+            "citation": "S1",
+            "id": "D1-background",
+            "title": "Running containers",
+            "section": "Foreground and background",
+            "url": "https://docs.docker.com/engine/containers/run/#foreground-and-background",
+            "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+            "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+            "sha256": "98f3a6084421e3d43fe5f546ca53d6bf6450399752520cf2fb9131636068aee5",
+            "license": "Apache-2.0",
+            "text": "## Foreground and background\n\nWhen you start a container, the container runs in the foreground by default.\nIf you want to run the container in the background instead, you can use the\n`--detach` (or `-d`) flag. This starts the container without occupying your\nterminal window.\n\n```console\n$ docker run -d <IMAGE>\n```\n\nWhile the container runs in the background, you can interact with the container\nusing other CLI commands. For example, `docker logs` lets you view the logs for\nthe container, and `docker attach` brings it to the foreground.\n\n```console\n$ docker run -d nginx\n0246aa4d1448a401cabd2ce8f242192b6e7af721527e48a810463366c7ff54f1\n$ docker ps\nCONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS        PORTS     NAMES\n0246aa4d1448   nginx     \"/docker-entrypoint.\u2026\"   2 seconds ago   Up 1 second   80/tcp    pedantic_liskov\n$ docker logs -n 5 0246aa4d1448\n2023/11/06 15:58:23 [notice] 1#1: start worker process 33\n2023/11/06 15:58:23 [notice] 1#1: start worker process 34\n2023/11/06 15:58:23 [notice] 1#1: start worker process 35\n2023/11/06 15:58:23 [notice] 1#1: start worker process 36\n2023/11/06 15:58:23 [notice] 1#1: start worker process 37\n$ docker attach 0246aa4d1448\n^C\n2023/11/06 15:58:40 [notice] 1#1: signal 2 (SIGINT) received, exiting\n...\n```\n\nFor more information about `docker run` flags related to foreground and\nbackground modes, see:\n\n- [`docker run --detach`](https://docs.docker.com/reference/cli/docker/container/run/#detach): run container in background\n- [`docker run --attach`](https://docs.docker.com/reference/cli/docker/container/run/#attach): attach to `stdin`, `stdout`, and `stderr`\n- [`docker run --tty`](https://docs.docker.com/reference/cli/docker/container/run/#tty): allocate a pseudo-tty\n- [`docker run --interactive`](https://docs.docker.com/reference/cli/docker/container/run/#interactive): keep `stdin` open even if not attached\n\nFor more information about re-attaching to a background container, see\n[`docker attach`](https://docs.docker.com/reference/cli/docker/container/attach/).\n\n"
+          }
+        ],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": [
+            {
+              "id": "D1-background-1-833a82a04a",
+              "sourceId": "D1-background",
+              "score": 0.2978,
+              "start": 0,
+              "end": 1285
+            },
+            {
+              "id": "D1-background-2-edf293c4a3",
+              "sourceId": "D1-background",
+              "score": 0.243977,
+              "start": 1287,
+              "end": 2052
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "How do I start a Docker container so it keeps running in the background?",
+      "response": {
+        "mode": "generated",
+        "answer": "To start a Docker container and keep it running in the background, use the `--detach` (or `-d`) flag with `docker run`. This runs the container without tying up your terminal window.\n\n```bash\ndocker run -d <IMAGE>\n```\n\nFor example, to run an Nginx container in the background:\n\n```bash\ndocker run -d nginx\n```\n\nAfter starting it, you can list running containers with `docker ps`, view logs with `docker logs`, or re\u2011attach to the container\u2019s console with `docker attach` if needed.  \n[S1]",
+        "generationStatus": "completed",
+        "model": "openai/gpt-oss-20b",
+        "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+        "sources": [
+          {
+            "citation": "S1",
+            "id": "D1-background",
+            "title": "Running containers",
+            "section": "Foreground and background",
+            "url": "https://docs.docker.com/engine/containers/run/#foreground-and-background",
+            "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+            "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+            "sha256": "98f3a6084421e3d43fe5f546ca53d6bf6450399752520cf2fb9131636068aee5",
+            "license": "Apache-2.0",
+            "text": "## Foreground and background\n\nWhen you start a container, the container runs in the foreground by default.\nIf you want to run the container in the background instead, you can use the\n`--detach` (or `-d`) flag. This starts the container without occupying your\nterminal window.\n\n```console\n$ docker run -d <IMAGE>\n```\n\nWhile the container runs in the background, you can interact with the container\nusing other CLI commands. For example, `docker logs` lets you view the logs for\nthe container, and `docker attach` brings it to the foreground.\n\n```console\n$ docker run -d nginx\n0246aa4d1448a401cabd2ce8f242192b6e7af721527e48a810463366c7ff54f1\n$ docker ps\nCONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS        PORTS     NAMES\n0246aa4d1448   nginx     \"/docker-entrypoint.\u2026\"   2 seconds ago   Up 1 second   80/tcp    pedantic_liskov\n$ docker logs -n 5 0246aa4d1448\n2023/11/06 15:58:23 [notice] 1#1: start worker process 33\n2023/11/06 15:58:23 [notice] 1#1: start worker process 34\n2023/11/06 15:58:23 [notice] 1#1: start worker process 35\n2023/11/06 15:58:23 [notice] 1#1: start worker process 36\n2023/11/06 15:58:23 [notice] 1#1: start worker process 37\n$ docker attach 0246aa4d1448\n^C\n2023/11/06 15:58:40 [notice] 1#1: signal 2 (SIGINT) received, exiting\n...\n```\n\nFor more information about `docker run` flags related to foreground and\nbackground modes, see:\n\n- [`docker run --detach`](https://docs.docker.com/reference/cli/docker/container/run/#detach): run container in background\n- [`docker run --attach`](https://docs.docker.com/reference/cli/docker/container/run/#attach): attach to `stdin`, `stdout`, and `stderr`\n- [`docker run --tty`](https://docs.docker.com/reference/cli/docker/container/run/#tty): allocate a pseudo-tty\n- [`docker run --interactive`](https://docs.docker.com/reference/cli/docker/container/run/#interactive): keep `stdin` open even if not attached\n\nFor more information about re-attaching to a background container, see\n[`docker attach`](https://docs.docker.com/reference/cli/docker/container/attach/).\n\n"
+          }
+        ],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": [
+            {
+              "id": "D1-background-1-833a82a04a",
+              "sourceId": "D1-background",
+              "score": 0.2978,
+              "start": 0,
+              "end": 1285
+            },
+            {
+              "id": "D1-background-2-edf293c4a3",
+              "sourceId": "D1-background",
+              "score": 0.243977,
+              "start": 1287,
+              "end": 2052
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "What does Docker exit status 127 mean?",
+      "response": {
+        "mode": "generated",
+        "answer": "Docker exit status **127** means that the command you asked the container to run cannot be found. In other words, the container tried to execute a program that does not exist in the image, resulting in a \u201ccommand not found\u201d error. This is described in the Docker documentation under the \u201cExit status\u201d section for exit code 127[S1].",
+        "generationStatus": "completed",
+        "model": "openai/gpt-oss-20b",
+        "warning": "Citation IDs were validated; factual support still requires reading the cited passages.",
+        "sources": [
+          {
+            "citation": "S1",
+            "id": "D1-exit",
+            "title": "Running containers",
+            "section": "Exit status",
+            "url": "https://docs.docker.com/engine/containers/run/#exit-status",
+            "upstreamUrl": "https://github.com/docker/docs/blob/e9df242357953de74c7ae200d17f3ec6dc9d6f0b/_vendor/github.com/docker/cli/docs/reference/run.md",
+            "upstreamBlob": "c0c8a1a90e73ecd9885883294a1496556ef99dbd",
+            "sha256": "9ea5464d933e03794cd5683b241f3ba0b063f793c4b98318e6a4b0e61dc863d2",
+            "license": "Apache-2.0",
+            "text": "## Exit status\n\nThe exit code from `docker run` gives information about why the container\nfailed to run or why it exited. The following sections describe the meanings of\ndifferent container exit codes values.\n\n### 125\n\nExit code `125` indicates that the error is with Docker daemon itself.\n\n```console\n$ docker run --foo busybox; echo $?\n\nflag provided but not defined: --foo\nSee 'docker run --help'.\n125\n```\n\n### 126\n\nExit code `126` indicates that the specified contained command can't be invoked.\nThe container command in the following example is: `/etc`.\n\n```console\n$ docker run busybox /etc; echo $?\n\ndocker: Error response from daemon: Container command '/etc' could not be invoked.\n126\n```\n\n### 127\n\nExit code `127` indicates that the contained command can't be found.\n\n```console\n$ docker run busybox foo; echo $?\n\ndocker: Error response from daemon: Container command 'foo' not found or does not exist.\n127\n```\n\n### Other exit codes\n\nAny exit code other than `125`, `126`, and `127` represent the exit code of the\nprovided container command.\n\n```console\n$ docker run busybox /bin/sh -c 'exit 3'\n$ echo $?\n3\n```\n\n"
+          }
+        ],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": [
+            {
+              "id": "D1-exit-1-1ed75ad4be",
+              "sourceId": "D1-exit",
+              "score": 0.335202,
+              "start": 0,
+              "end": 1051
+            },
+            {
+              "id": "D1-exit-2-677a39e61a",
+              "sourceId": "D1-exit",
+              "score": 0.195233,
+              "start": 1053,
+              "end": 1120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": "How much does the annual billing plan cost?",
+      "response": {
+        "mode": "insufficient-evidence",
+        "answer": "No sufficiently matching evidence was found in this small corpus.",
+        "sources": [],
+        "trace": {
+          "embedding": "tfidf-word-v1",
+          "corpusHash": "72c4c2a1975f558dfa63e6f6c931faad5462892bfbcd1c87e42293c6f88bbd72",
+          "hits": []
+        },
+        "generationStatus": "not-attempted"
+      }
+    }
+  ]
+}
