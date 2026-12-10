@@ -102,7 +102,10 @@ export function keywordBaseline(index,question,k=4) {
 }
 
 export function evidenceFor(index,question) {
-  const hits=retrieve(index,question);
+  const ranked=retrieve(index,question);
+  // Keep weaker lexical overlaps out of answer context when a closer match exists.
+  const minimumRelativeScore=(ranked[0]?.score ?? 0) * 0.5;
+  const hits=ranked.filter(hit=>hit.score>=minimumRelativeScore);
   // These public technical documents cannot establish personal secrets or live host state.
   const personal=/\b(password|secret|api.?key|credential)\b/i.test(question)
     || /\b(my|our)\s+(server|droplet|host)\b/i.test(question);
